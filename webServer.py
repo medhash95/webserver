@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Created on Mon Feb  2 17:45:09 2026
+Created on Mon Feb  2 18:20:03 2026
 
 @author: medha
 """
@@ -42,13 +42,15 @@ def webServer(port=13331):
       #This variable can store the headers you want to send for any valid or invalid request.   What header should be sent for a response that is ok?    
       #Fill in start 
       outputdata = b"HTTP/1.1 200 OK\r\n"
+      outputdata += b"Server: Medha-PythonWebServer\r\n"
               
       #Content-Type is an example on how to send a header as bytes. There are more!
       outputdata += b"Content-Type: text/html; charset=UTF-8\r\n"
-
+      outputdata += b"Content-Length: " + str(len(f.read())).encode() + b"\r\n" 
 
       #Note that a complete header must end with a blank line, creating the four-byte sequence "\r\n\r\n" Refer to https://w3.cs.jmu.edu/kirkpams/OpenCSF/Books/csf/html/TCPSockets.html
       outputdata += b"Connection: close\r\n\r\n"
+      f.seek(0)
       #Fill in end
                
       for i in f: #for line in file
@@ -67,10 +69,13 @@ def webServer(port=13331):
       # Send response message for invalid request due to the file not being found (404)
       # Remember the format you used in the try: block!
       #Fill in start
+      body_404 = b"<html><body><h1>404 Not Found</h1></body></html>"
       outputdata = b"HTTP/1.1 404 Not Found\r\n"
+      outputdata += b"Server: Medha-PythonWebServer\r\n"
       outputdata += b"Content-Type: text/html; charset=UTF-8\r\n"
+      outputdata += b"Content-Length: " + str(len(body_404)).encode() + b"\r\n"
       outputdata += b"Connection: close\r\n\r\n"
-      outputdata += b"<html><body><h1>404 Not Found</h1></body></html>"
+      outputdata += body_404
       connectionSocket.send(outputdata)
 
       #Fill in end
